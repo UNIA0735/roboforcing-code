@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools==83.0.0", "wheel==0.47.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roboforcing"
+version = "0.1.0"
+description = "RoboForcing: Real-Time Action-Conditioned Video World Model Inference"
+readme = "README.md"
+requires-python = "==3.12.*"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "accelerate==1.13.0",
+  "decord==0.6.0",
+  "diffusers==0.38.0",
+  "imageio==2.37.3",
+  "imageio-ffmpeg==0.6.0",
+  "huggingface-hub==1.12.2",
+  "json-repair==0.62.0",
+  "numpy==2.2.6",
+  "peft==0.19.1",
+  "pillow==12.2.0",
+  "requests==2.33.1",
+  "safetensors==0.8.0",
+  "scipy==1.15.3",
+  "torch==2.13.0",
+  "torchvision==0.28.0",
+  "transformers==5.7.0",
+]
+
+[dependency-groups]
+tilelang-sm80 = [
+  "apache-tvm-ffi==0.1.11",
+  "cloudpickle==3.1.2",
+  "ml-dtypes==0.5.4",
+  "tilelang==0.1.12",
+  "torch-c-dlpack-ext==0.1.5",
+  "z3-solver==4.15.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["lingbot_video*"]
+
+[tool.setuptools.package-data]
+lingbot_video = ["default_negative_prompt.json", "default_negative_prompt_image.json"]
+
+[tool.uv]
+required-version = "==0.11.16"
+default-groups = []
+constraint-dependencies = [
+  "pandas==2.3.3",
+  "pyarrow==24.0.0",
+]
+environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+required-environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
