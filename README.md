@@ -2,7 +2,7 @@
 
 <h1>RoboForcing</h1>
 
-<h3>Real-Time Action-Conditioned Video Generation Across Human and Robot Embodiments (Inference)</h3>
+<h3>Streaming Action-Conditioned World Models across Embodiments (Inference)</h3>
 
 <p>
   <a href="https://unia0735.github.io/roboforcing/">
@@ -252,7 +252,7 @@ This repository is released under the [Apache License 2.0](LICENSE).
 
 ```bibtex
 @misc{roboforcing2026,
-  title={RoboForcing: Streaming Action-Conditioned Video World Model},
+  title={RoboForcing: Streaming Action-Conditioned World Models across Embodiments},
   author={RoboForcing Team},
   year={2026},
   howpublished={\url{https://unia0735.github.io/roboforcing/}}
