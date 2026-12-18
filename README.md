@@ -11,7 +11,9 @@
   <a href="https://huggingface.co/rickchains/RoboForcing">
     <img src="https://img.shields.io/badge/Weights-Hugging_Face_(56GB_BF16)-D97706?style=for-the-badge&logo=huggingface&logoColor=white" alt="Weights on Hugging Face">
   </a>
-  <img src="https://img.shields.io/badge/Paper-Coming_Soon-6B7280?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper Coming Soon">
+  <a href="https://arxiv.org/pdf/2612.28590">
+    <img src="https://img.shields.io/badge/arXiv-2612.28590-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv Paper">
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-Apache_2.0-2E7D32?style=for-the-badge" alt="Apache 2.0 License">
   </a>
@@ -50,7 +52,7 @@
 - [x] Project page and interactive HD video demos ([unia0735.github.io/roboforcing](https://unia0735.github.io/roboforcing/))
 - [x] 30B-A3B MoE model architecture, unified action/PRoPE conditioning, and streaming inference codebase
 - [x] Pretrained 4-step causal checkpoint weights (56.23 GB BF16, [Hugging Face](https://huggingface.co/rickchains/RoboForcing))
-- [ ] Technical report (arXiv)
+- [x] Technical report ([arXiv:2612.28590](https://arxiv.org/pdf/2612.28590))
 
 ---
 
@@ -251,10 +253,11 @@ This repository is released under the [Apache License 2.0](LICENSE).
 ## Citation
 
 ```bibtex
-@misc{roboforcing2026,
+@article{roboforcing2026,
   title={RoboForcing: Streaming Action-Conditioned World Models across Embodiments},
-  author={RoboForcing Team},
+  author={Qian, Runjia and Wu, Fan and Li, Jiaxing and Xie, Fan and Wang, Zile and Chen, Guanjie and Zou, Kai and Li, Yaokun and Wang, Zidong and Li, Yunyi and Lai, Xingyu and Wang, Bolun and Liu, Zexiang and Wu, Yuzhong and Kang, Fei and An, Mengyin and Xue, Hua and Jiang, Boyi and Wang, Yaohui and Liu, Yang and Li, Yangguang},
+  journal={arXiv preprint arXiv:2612.28590},
   year={2026},
-  howpublished={\url{https://unia0735.github.io/roboforcing/}}
+  url={https://arxiv.org/pdf/2612.28590}
 }
 ```
