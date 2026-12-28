@@ -1167,6 +1167,33 @@ class LingBotVideoSparseMoeBlock(nn.Module):
             self._sglang_fp8_cache_key = key
         return self._sglang_fp8_cache
 
+    def _run_aiter_experts(
+        self,
+        tokens: torch.Tensor,
+        top_scores: torch.Tensor,
+        top_indices: torch.Tensor,
+    ) -> torch.Tensor:
+        """AITER fused MoE path (bf16 gated-SiLU). Requires the ``aiter`` package."""
+        from aiter import ActivationType, QuantType
+        from aiter.fused_moe import fused_moe
+
+        hidden = tokens.contiguous().bfloat16()
+        w13 = self._get_sglang_w13()
+        w2 = self.experts.w2.bfloat16().contiguous()
+        topk_weight = top_scores.float().contiguous()
+        topk_ids = top_indices.to(torch.int32).contiguous()
+        out = fused_moe(
+            hidden,
+            w13,
+            w2,
+            topk_weight,
+            topk_ids,
+            activation=ActivationType.Silu,
+            quant_type=QuantType.No,
+            doweight_stage1=True,
+        )
+        return out.type_as(tokens)
+
     def _run_sglang_triton_experts(
         self,
         tokens: torch.Tensor,
@@ -1306,13 +1333,15 @@ class LingBotVideoSparseMoeBlock(nn.Module):
                 K,
                 backend=restore_backend,
             )
+        if backend in {"aiter", "aiter_fused", "fused_moe"}:
+            return self._run_aiter_experts(tokens, top_scores, top_indices)
         if backend in {"sglang_triton", "triton", "sglang"}:
             return self._run_sglang_triton_experts(tokens, top_scores, top_indices)
         if backend in {"sglang_triton_fp8", "triton_fp8", "sglang_fp8"}:
             return self._run_sglang_triton_fp8_experts(tokens, top_scores, top_indices)
         raise ValueError(
             f"Unsupported LINGBOT_MOE_EXPERT_BACKEND={backend!r}; "
-            "expected grouped_mm, tilelang_sm80_v1, sglang_triton, "
+            "expected grouped_mm, tilelang_sm80_v1, aiter, sglang_triton, "
             "or sglang_triton_fp8"
         )
 
